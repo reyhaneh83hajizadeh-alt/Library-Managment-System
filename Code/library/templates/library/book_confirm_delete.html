@@ -1,0 +1,49 @@
+{% extends 'library/base_dashboard.html' %}
+
+{% block title %}Delete Book - Library System{% endblock %}
+
+{% block breadcrumb_items %}
+<li class="breadcrumb-item"><a href="{% url 'manager-dashboard' %}">Dashboard</a></li>
+<li class="breadcrumb-item"><a href="#">Books</a></li>
+<li class="breadcrumb-item active">Delete Book</li>
+{% endblock %}
+
+{% block page_title %}Delete Book{% endblock %}
+{% block page_subtitle %}Are you sure you want to delete this book?{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card dashboard-card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Confirm Deletion</h5>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <i class="fas fa-trash-alt fa-4x text-danger mb-3"></i>
+                    <h4>"{{ object.title }}"</h4>
+                    <p class="text-muted">by {{ object.author }}</p>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Warning:</strong> This action cannot be undone. 
+                    All related borrow records will also be removed.
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash me-2"></i>Yes, Delete Book
+                        </button>
+                        <a href="{% url 'manager-dashboard' %}" class="btn btn-secondary">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

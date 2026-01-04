@@ -1,0 +1,237 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Book Collection - Library System{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="display-4 text-center">
+                <i class="fas fa-book-open text-primary"></i> 
+                Our Book Collection
+            </h1>
+            <p class="lead text-center text-muted">
+                Discover amazing books from various genres
+            </p>
+        </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="row mb-4">
+       <div class="col-md-8">
+        <form method="GET" class="d-flex gap-2">
+            <input type="text" 
+                   class="form-control" 
+                   name="q" 
+                   placeholder="Search books by title, author, or genre..."
+                   value="{{ request.GET.q }}">
+            <button class="btn btn-primary" type="submit">Search
+            </button>
+        </form>
+    </div>
+       <div class="col-md-4">
+    <form method="GET" class="d-flex gap-2">
+        <select class="form-select" name="genre" id="genre">
+            <option value="">All Genres</option>
+            <option value="fiction" {% if request.GET.genre == 'fiction' %}selected{% endif %}>Fiction</option>
+            <option value="non-fiction" {% if request.GET.genre == 'non-fiction' %}selected{% endif %}>Non-Fiction</option>
+            <option value="science" {% if request.GET.genre == 'science' %}selected{% endif %}>Science</option>
+            <option value="technology" {% if request.GET.genre == 'technology' %}selected{% endif %}>Technology</option>
+            <option value="history" {% if request.GET.genre == 'history' %}selected{% endif %}>History</option>
+            <option value="biography" {% if request.GET.genre == 'biography' %}selected{% endif %}>Biography</option>
+            <option value="children" {% if request.GET.genre == 'children' %}selected{% endif %}>Children</option>
+            <option value="romance" {% if request.GET.genre == 'romance' %}selected{% endif %}>Romance</option>
+            <option value="mystery" {% if request.GET.genre == 'mystery' %}selected{% endif %}>Mystery</option>
+            <option value="fantasy" {% if request.GET.genre == 'fantasy' %}selected{% endif %}>Fantasy</option>
+        </select>
+        <button type="submit" class="btn btn-primary" style="white-space: nowrap;">
+            <i class="fas fa-filter"></i> Apply
+        </button>
+    </form>
+</div>
+    </div>
+
+    <!-- Simple Statistics - COMPLETELY FIXED -->
+    
+
+    <!-- Books Grid -->
+    <div class="row">
+        {% for book in posts_list %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <div class="card book-card h-100">
+                <!-- Book Cover -->
+                {% if book.cover_image %}
+                <img src="{{ book.cover_image.url }}" class="card-img-top book-cover" alt="{{ book.title }}">
+                {% else %}
+                <div class="card-img-top book-cover d-flex align-items-center justify-content-center bg-light">
+                    <i class="fas fa-book fa-3x text-muted"></i>
+                </div>
+                {% endif %}
+
+                <!-- Availability Badge -->
+                <span class="availability-badge badge {% if book.available_copies > 0 %}bg-success{% else %}bg-danger{% endif %}">
+                    {% if book.available_copies > 0 %}
+                    <i class="fas fa-check"></i> Available
+                    {% else %}
+                    <i class="fas fa-times"></i> Out of Stock
+                    {% endif %}
+                </span>
+
+                <div class="card-body d-flex flex-column">
+                    <!-- Book Title -->
+                    <h5 class="card-title">{{ book.title }}</h5>
+                    
+                    <!-- Author -->
+                    <p class="card-text text-muted">
+                        <i class="fas fa-user-pen"></i> {{ book.author }}
+                    </p>
+                    
+                    <!-- Genre -->
+                    <p class="card-text">
+                        <span class="badge bg-primary genre-badge">{{ book.get_genre_display }}</span>
+                    </p>
+                    
+                    <!-- Book Details -->
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between text-sm text-muted mb-2">
+                            <small>
+                                <i class="fas fa-copy"></i> 
+                                {{ book.available_copies }}/{{ book.total_copies }} copies
+                            </small>
+                            {% if book.page_count %}
+                            <small>
+                                <i class="fas fa-file-lines"></i> 
+                                {{ book.page_count }} pages
+                            </small>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#bookModal{{ book.id }}">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Book Details Modal -->
+        <div class="modal fade" id="bookModal{{ book.id }}" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">{{ book.title }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                {% if book.cover_image %}
+                                <img src="{{ book.cover_image.url }}" class="img-fluid rounded" alt="{{ book.title }}">
+                                {% else %}
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <i class="fas fa-book fa-4x text-muted"></i>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-8">
+                                <h6>Author</h6>
+                                <p>{{ book.author }}</p>
+                                
+                                <h6>Genre</h6>
+                                <p><span class="badge bg-primary">{{ book.get_genre_display }}</span></p>
+                                
+                                <h6>ISBN</h6>
+                                <p><code>{{ book.isbn }}</code></p>
+                                
+                                {% if book.publisher %}
+                                <h6>Publisher</h6>
+                                <p>{{ book.publisher }}</p>
+                                {% endif %}
+                                
+                                {% if book.published_date %}
+                                <h6>Published Date</h6>
+                                <p>{{ book.published_date }}</p>
+                                {% endif %}
+                                
+                                <h6>Availability</h6>
+                                <p>
+                                    <span class="badge {% if book.available_copies > 0 %}bg-success{% else %}bg-danger{% endif %}">
+                                        {{ book.available_copies }} of {{ book.total_copies }} copies available
+                                    </span>
+                                </p>
+                                
+                                {% if book.description %}
+                                <h6>Description</h6>
+                                <p class="text-muted">{{ book.description }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        {% comment %} {% if book.available_copies > 0 %}
+                        <button type="button" class="btn btn-primary">
+                            <i class="fas fa-bookmark"></i> Borrow This Book
+                        </button>
+                        {% endif %} {% endcomment %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="text-center py-5">
+                <i class="fas fa-book fa-4x text-muted mb-3"></i>
+                <h3>No Books Available</h3>
+                <p class="text-muted">We're working on adding new books to our collection.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- بعد از Books Grid و قبل از end block -->
+{% if is_paginated %}
+<div class="row mt-4">
+    <div class="col-12">
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.genre %}&genre={{ request.GET.genre }}{% endif %}">
+                        Previous
+                    </a>
+                </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                    {% if num == page_obj.number %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ num }}</span>
+                    </li>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.genre %}&genre={{ request.GET.genre }}{% endif %}">
+                            {{ num }}
+                        </a>
+                    </li>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.genre %}&genre={{ request.GET.genre }}{% endif %}">
+                        Next
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

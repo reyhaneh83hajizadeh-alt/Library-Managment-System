@@ -1,0 +1,402 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+<div class="container-fluid min-vh-100 d-flex align-items-center py-5" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-lg overflow-hidden">
+                    <div class="row g-0">
+                        <!-- Left Panel - Welcome Section -->
+                        <div class="col-lg-6 d-none d-lg-block" style="background: linear-gradient(135deg, #1a6bc4 0%, #0d4d8c 100%);">
+                            <div class="h-100 p-5 d-flex flex-column justify-content-center text-white">
+                                <div class="mb-5">
+                                    <h1 class="display-5 fw-bold mb-3">
+                                        <i class="fas fa-book-open me-2"></i>Library System
+                                    </h1>
+                                    <p class="lead mb-0">Your Gateway to Knowledge and Imagination</p>
+                                </div>
+                                
+                                <div class="mb-5">
+                                    <h4 class="mb-4">Join our reading community</h4>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="rounded-circle bg-white bg-opacity-25 p-2 me-3">
+                                            <i class="fas fa-book fa-fw"></i>
+                                        </div>
+                                        <span>Access thousands of books & resources</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="rounded-circle bg-white bg-opacity-25 p-2 me-3">
+                                            <i class="fas fa-clock fa-fw"></i>
+                                        </div>
+                                        <span>24/7 Digital library access</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="rounded-circle bg-white bg-opacity-25 p-2 me-3">
+                                            <i class="fas fa-users fa-fw"></i>
+                                        </div>
+                                        <span>Join reading clubs & events</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-white bg-opacity-25 p-2 me-3">
+                                            <i class="fas fa-bell fa-fw"></i>
+                                        </div>
+                                        <span>Personalized recommendations</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-auto">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-quote-left fa-2x opacity-50 me-3"></i>
+                                        <p class="mb-0 fst-italic opacity-90">"A library is not a luxury but one of the necessities of life."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Panel - Registration Form -->
+                        <div class="col-lg-6">
+                            <div class="p-4 p-md-5">
+                                <div class="text-center mb-5">
+                                    <h2 class="fw-bold text-primary mb-2">Create Your Account</h2>
+                                    <p class="text-muted">Join our library community in just a few steps</p>
+                                </div>
+                                
+                                <form method="post" id="registrationForm">
+                                    {% csrf_token %}
+                                    
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                {{ form.username }}
+                                                <label for="id_username" class="form-label">
+                                                    <i class="fas fa-user me-2 text-muted"></i>Username
+                                                </label>
+                                            </div>
+                                            {% if form.username.errors %}
+                                            <div class="text-danger small mt-1">{{ form.username.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                {{ form.email }}
+                                                <label for="id_email" class="form-label">
+                                                    <i class="fas fa-envelope me-2 text-muted"></i>Email
+                                                </label>
+                                            </div>
+                                            {% if form.email.errors %}
+                                            <div class="text-danger small mt-1">{{ form.email.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                {{ form.first_name }}
+                                                <label for="id_first_name" class="form-label">
+                                                    <i class="fas fa-id-card me-2 text-muted"></i>First Name
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                {{ form.last_name }}
+                                                <label for="id_last_name" class="form-label">
+                                                    <i class="fas fa-id-card me-2 text-muted"></i>Last Name
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-12">
+                                            <div class="form-floating">
+                                                {{ form.phone }}
+                                                <label for="id_phone" class="form-label">
+                                                    <i class="fas fa-phone me-2 text-muted"></i>Phone Number
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-12">
+                                            <div class="form-floating">
+                                                {{ form.address }}
+                                                <label for="id_address" class="form-label">
+                                                    <i class="fas fa-home me-2 text-muted"></i>Address
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="form-floating position-relative">
+                                                {{ form.password1 }}
+                                                <label for="id_password1" class="form-label">
+                                                    <i class="fas fa-lock me-2 text-muted"></i>Password
+                                                </label>
+                                                <span class="position-absolute end-0 top-0 mt-3 me-3 toggle-password" 
+                                                      data-target="id_password1"
+                                                      style="cursor: pointer; z-index: 10;">
+                                                    <i class="fas fa-eye text-muted"></i>
+                                                </span>
+                                            </div>
+                                            {% if form.password1.errors %}
+                                            <div class="text-danger small mt-1">{{ form.password1.errors }}</div>
+                                            {% endif %}
+                                            <div id="passwordStrength" class="small mt-1"></div>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="form-floating position-relative">
+                                                {{ form.password2 }}
+                                                <label for="id_password2" class="form-label">
+                                                    <i class="fas fa-lock me-2 text-muted"></i>Confirm Password
+                                                </label>
+                                                <span class="position-absolute end-0 top-0 mt-3 me-3 toggle-password" 
+                                                      data-target="id_password2"
+                                                      style="cursor: pointer; z-index: 10;">
+                                                    <i class="fas fa-eye text-muted"></i>
+                                                </span>
+                                            </div>
+                                            {% if form.password2.errors %}
+                                            <div class="text-danger small mt-1">{{ form.password2.errors }}</div>
+                                            {% endif %}
+                                            <div id="passwordMatch" class="small mt-1"></div>
+                                        </div>
+                                        
+                                        <div class="col-12">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                                                <label class="form-check-label small" for="termsCheck">
+                                                    I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> 
+                                                    and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-12 mt-4">
+                                            <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fw-bold">
+                                                <i class="fas fa-user-plus me-2"></i>Create Account
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                                
+                                <div class="text-center mt-4 pt-3 border-top">
+                                    <p class="text-muted mb-0">
+                                        Already have an account?
+                                        <a href="{% url 'login' %}" class="text-decoration-none fw-bold text-primary">
+                                            <i class="fas fa-sign-in-alt me-1"></i>Login here
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom form styling */
+    .form-floating > .form-control,
+    .form-floating > .form-control-plaintext,
+    .form-floating > .form-select {
+        height: calc(3.5rem + 2px);
+        min-height: calc(3.5rem + 2px);
+        padding: 1rem 0.75rem;
+        padding-left: 3rem;
+    }
+    
+    .form-floating > label {
+        padding: 1rem 0.75rem;
+        padding-left: 3rem;
+    }
+    
+    .form-floating > .form-control:focus ~ label,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label,
+    .form-floating > .form-control-plaintext ~ label,
+    .form-floating > .form-select ~ label {
+        opacity: 0.8;
+        transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+    }
+    
+    .form-control:focus {
+        border-color: #1a6bc4;
+        box-shadow: 0 0 0 0.25rem rgba(26, 107, 196, 0.25);
+    }
+    
+    .toggle-password:hover {
+        color: #1a6bc4 !important;
+    }
+    
+    /* Password strength indicator */
+    .password-strength {
+        font-size: 0.8rem;
+        padding: 2px 8px;
+        border-radius: 4px;
+        display: inline-block;
+    }
+    
+    .strength-weak {
+        background-color: #ffe6e6;
+        color: #d63031;
+    }
+    
+    .strength-medium {
+        background-color: #fff4e6;
+        color: #e67e22;
+    }
+    
+    .strength-strong {
+        background-color: #e6f7e6;
+        color: #27ae60;
+    }
+    
+    /* Mobile responsive adjustments */
+    @media (max-width: 992px) {
+        .min-vh-100 {
+            min-height: auto !important;
+            padding-top: 2rem !important;
+            padding-bottom: 2rem !important;
+        }
+        
+        .p-md-5 {
+            padding: 2rem !important;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add Bootstrap form-control class and icons to form inputs
+        const formInputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="password"], textarea');
+        formInputs.forEach(input => {
+            input.classList.add('form-control');
+            
+            // Add placeholder if not already present
+            if (!input.hasAttribute('placeholder')) {
+                const label = input.previousElementSibling?.textContent || '';
+                if (label) {
+                    input.setAttribute('placeholder', `Enter your ${label.toLowerCase()}`);
+                }
+            }
+        });
+        
+        // Password visibility toggle
+        document.querySelectorAll('.toggle-password').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const passwordInput = document.getElementById(targetId);
+                const icon = this.querySelector('i');
+                
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        });
+        
+        // Password strength checker
+        const password1 = document.getElementById('id_password1');
+        const strengthIndicator = document.getElementById('passwordStrength');
+        
+        if (password1 && strengthIndicator) {
+            password1.addEventListener('input', function() {
+                const password = this.value;
+                let strength = '';
+                let strengthClass = '';
+                let strengthText = '';
+                
+                if (password.length === 0) {
+                    strengthIndicator.innerHTML = '';
+                    strengthIndicator.className = '';
+                    return;
+                }
+                
+                // Check password strength
+                if (password.length < 6) {
+                    strength = 'weak';
+                    strengthClass = 'strength-weak';
+                    strengthText = 'Weak password';
+                } else if (password.length < 8 || !/\d/.test(password) || !/[a-zA-Z]/.test(password)) {
+                    strength = 'medium';
+                    strengthClass = 'strength-medium';
+                    strengthText = 'Medium password';
+                } else {
+                    strength = 'strong';
+                    strengthClass = 'strength-strong';
+                    strengthText = 'Strong password';
+                }
+                
+                strengthIndicator.innerHTML = `<span class="password-strength ${strengthClass}">${strengthText}</span>`;
+            });
+        }
+        
+        // Password match checker
+        const password2 = document.getElementById('id_password2');
+        const matchIndicator = document.getElementById('passwordMatch');
+        
+        if (password1 && password2 && matchIndicator) {
+            function checkPasswordMatch() {
+                if (password1.value && password2.value) {
+                    if (password1.value === password2.value) {
+                        matchIndicator.innerHTML = '<span class="text-success"><i class="fas fa-check-circle"></i> Passwords match</span>';
+                    } else {
+                        matchIndicator.innerHTML = '<span class="text-danger"><i class="fas fa-times-circle"></i> Passwords do not match</span>';
+                    }
+                } else {
+                    matchIndicator.innerHTML = '';
+                }
+            }
+            
+            password1.addEventListener('input', checkPasswordMatch);
+            password2.addEventListener('input', checkPasswordMatch);
+        }
+        
+        // Phone number formatting
+        const phoneInput = document.getElementById('id_phone');
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 3 && value.length <= 6) {
+                    value = value.replace(/(\d{3})(\d+)/, '$1-$2');
+                } else if (value.length > 6) {
+                    value = value.replace(/(\d{3})(\d{3})(\d+)/, '$1-$2-$3');
+                }
+                e.target.value = value.substring(0, 12);
+            });
+        }
+        
+        // Form submission validation
+        const registrationForm = document.getElementById('registrationForm');
+        if (registrationForm) {
+            registrationForm.addEventListener('submit', function(e) {
+                const termsCheck = document.getElementById('termsCheck');
+                if (!termsCheck.checked) {
+                    e.preventDefault();
+                    alert('Please accept the Terms of Service and Privacy Policy to continue.');
+                    termsCheck.focus();
+                    return false;
+                }
+                
+                // Check password match one more time
+                if (password1 && password2 && password1.value !== password2.value) {
+                    e.preventDefault();
+                    alert('Passwords do not match. Please check and try again.');
+                    password1.focus();
+                    return false;
+                }
+                
+                // All validations passed
+                return true;
+            });
+        }
+    });
+</script>
+{% endblock %}

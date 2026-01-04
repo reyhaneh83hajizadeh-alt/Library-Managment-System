@@ -1,0 +1,141 @@
+{% extends 'library/base_dashboard.html' %}
+
+{% block title %}Dashboard - Library System{% endblock %}
+
+{% block breadcrumb_items %}
+<li class="breadcrumb-item active">Overview</li>
+{% endblock %}
+
+{% block page_title %}Manager Dashboard{% endblock %}
+{% block page_subtitle %}Welcome back, {{ user.username }}{% endblock %}
+
+{% comment %} {% block page_actions %}
+<button class="btn btn-primary">
+    <i class="fas fa-plus"></i> Quick Action
+</button>
+{% endblock %} {% endcomment %}
+
+{% block content %}
+<!-- Statistics Cards -->
+<div class="row">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card dashboard-card border-left-primary h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Total Books
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_books }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-book fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card dashboard-card border-left-success h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Available Books
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ available_books }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card dashboard-card border-left-warning h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Active Borrows
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ active_borrows }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-exchange-alt fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card dashboard-card border-left-danger h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                            Overdue Books
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ overdue_borrows }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-exclamation-triangle fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- در manager_dashboard.html - بعد از statistics cards -->
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card dashboard-card">
+            <div class="card-header">
+                <h6 class="mb-0">Quick Stats</h6>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <tr><td>Total Books:</td><td><strong>{{ total_books }}</strong></td></tr>
+                    <tr><td>Available Books:</td><td><strong>{{ available_books }}</strong></td></tr>
+                    <tr><td>Total Users:</td><td><strong>{{ total_users }}</strong></td></tr>
+                    <tr><td>Active Borrows:</td><td><strong>{{ active_borrows }}</strong></td></tr>
+                    <tr><td>Overdue Books:</td><td><strong class="text-danger">{{ overdue_count }}</strong></td></tr>
+                    <tr><td>Borrows (Last 7 days):</td><td><strong>{{ recent_borrows }}</strong></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card dashboard-card">
+            <div class="card-header">
+                <h6 class="mb-0">Quick Links</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'book-add' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-plus"></i> Add Book
+                    </a>
+                    <a href="{% url 'borrow-create' %}" class="btn btn-outline-success">
+                        <i class="fas fa-exchange-alt"></i> New Borrow
+                    </a>
+                    <a href="{% url 'borrow-list' %}" class="btn btn-outline-info">
+                        <i class="fas fa-list"></i> View All Borrows
+                    </a>
+                    <a href="{% url 'user-list' %}" class="btn btn-outline-warning">
+                        <i class="fas fa-users"></i> Manage Users
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
